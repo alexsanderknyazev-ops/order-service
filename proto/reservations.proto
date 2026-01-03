@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package reservations;
+option go_package = "order-service/gen/reservations";
+
+import "google/protobuf/timestamp.proto";
+
+message Reservation {
+    uint64 id = 1;
+    uint64 item_id = 2;
+    uint64 user_id = 3;
+    string item_type = 4;
+    uint64 status = 5;
+    google.protobuf.Timestamp expires_at = 6;
+    google.protobuf.Timestamp created_at = 7;
+}
+
+message GetReservationsRequest {
+    uint64 user_id = 1;
+    uint64 item_id = 2;
+}
+
+message GetReservationsResponse {
+    repeated Reservation reservations = 1;
+}
+
+service ReservationsService {
+    rpc GetReservationsByUserAndItem(GetReservationsRequest) returns (GetReservationsResponse);
+}

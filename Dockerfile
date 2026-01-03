@@ -1,10 +1,11 @@
 # Simple Dockerfile for order-service
-FROM golang:1.23-alpine AS builder
+FROM golang:1.24.0 AS builder
 
 WORKDIR /app
 
-# Устанавливаем системные зависимости
-RUN apk add --no-cache git ca-certificates tzdata
+# Устанавливаем системные зависимости ДЛЯ DEBIAN (apt вместо apk)
+RUN apt-get update && apt-get install -y git ca-certificates tzdata && \
+    rm -rf /var/lib/apt/lists/*
 
 # Копируем зависимости
 COPY go.mod go.sum ./
